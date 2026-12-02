@@ -2,7 +2,7 @@ name: perfumes-prod
 
 services:
   api:
-    build: .
+    image: ghcr.io/adolfoln98-bit/perfumes-store:${IMAGE_TAG:?Debes definir IMAGE_TAG}
     restart: unless-stopped
     ports:
       - "8001:8000"
@@ -37,7 +37,7 @@ services:
       retries: 5
   
   migrations:
-    build: .
+    image: ghcr.io/adolfoln98-bit/perfumes-store:${IMAGE_TAG:?Debes definir IMAGE_TAG}
     profiles:
       - migration
     env_file:
